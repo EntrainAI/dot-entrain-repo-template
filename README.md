@@ -39,8 +39,9 @@ Migrating from v1alpha1: set the scope's `spec.yaml` to
 in v1alpha2's names: `scope: fileChange`, and `sides.exists(…)`/`sides.all(…)`
 for a file change's paths and attributes. The checker names each v1alpha1 name
 and what to write instead. v1alpha2 also takes the graph's names: write
-`reviewers: [principal(pr.author)]` rather than `[pr.author]`, `.username` rather than `.login`,
-and `commit.committer` rather than `commit.author`.
+`reviewers: [people]` (any person, the author included) rather than `[pr.author]`
+or `[members]`, `.username` rather than `.login`, and `commit.committer` rather
+than `commit.author`.
 
 Migrating from the earlier nested layout: move the organization's
 `.entrain/gates/` to `gates/` (and the other scope directories alike), and each
