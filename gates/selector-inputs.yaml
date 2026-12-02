@@ -5,6 +5,6 @@ action: merge
 scope: selectorInputChange
 requirements:
   reviews:
-    - reviewers: [principal(pr.author), people]
+    - reviewers: [people]
       dismiss: on-push
 locked: true

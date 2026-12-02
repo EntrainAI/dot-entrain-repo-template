@@ -15,5 +15,5 @@ match: |-
   ]))
 requirements:
   reviews:
-    - reviewers: [principal(pr.author), people]
+    - reviewers: [people]
       dismiss: on-push
