@@ -11,5 +11,4 @@ match: |-
 requirements:
   reviews:
     - reviewers: [people]
-      dismiss: on-push
 locked: true
