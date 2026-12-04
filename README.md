@@ -55,8 +55,8 @@ repository scope like any other repository's
 Changing a gate is a pull request here, reviewed under these gates.
 `gate-changes` is locked: a change to a gate, an attribute, or `spec.yaml`
 needs a person's approval, the author's included.
-A push dismisses it (`dismiss: on-push`): an approval counts only at the head it approved, or at
-one that makes exactly the same changes, as after a rebase onto other files.
+A push dismisses it only for the files it changes (`dismiss: on-change`, the default): an approval
+counts for each file a later push left as approved.
 It applies in every repository, so it covers only `.entrain/` there;
 this repository's own `shared-gate-changes` asks the same for the organization's
 and projects' gates here.
