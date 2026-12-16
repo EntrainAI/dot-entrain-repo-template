@@ -1,6 +1,5 @@
 description: >-
-  Changes to the organization's and projects' gates, attributes, their format version and classifiers need
-  a person
+  Changes to organization or team gates, attributes, their format version or classifiers need a person
 action: merge
 scope: fileChange
 match: |-
@@ -12,6 +11,9 @@ match: |-
     'projects/*/gates/**',
     'projects/*/spec.yaml',
     'spec.yaml',
+    'teams/*/attributes/**',
+    'teams/*/gates/**',
+    'teams/*/spec.yaml',
   ]))
 requirements:
   reviews:
