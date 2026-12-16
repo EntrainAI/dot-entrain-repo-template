@@ -2,8 +2,10 @@
 
 This organization's Entrain repository: the gates Entrain reviews its pull
 requests under, and the agent context (skills and instructions) its sandboxes
-load. It is flat: its root is the organization's scope and `projects/<key>/`
-each project's.
+load. It is flat: its root is the organization's scope and `teams/<key>/`
+each team's. Entrain still reads a team's directory at `projects/<key>/`, the
+earlier name, but never both for one key: a key under both roots is an error
+until one is removed.
 
 - `gates/` (and `attributes/`, `review/`) at the root holds the organization's
   gates, which apply to pull requests into the default branch in its repositories.
@@ -13,7 +15,7 @@ each project's.
   to fit your organization. A classifier is asked with the model its file
   names (`model: <provider>/<model-id>`), else the organization's default
   classifier model in Settings › Preferences; with neither, nothing is asked.
-- `projects/<key>/gates/` holds a project's gates, which apply to the pull
+- `teams/<key>/gates/` holds a team's gates, which apply to the pull
   requests its sessions contribute to in its repositories, on the default branch.
 - `.entrain/gates/` holds this repository's own gates, like any repository's:
   they apply to pull requests into the default branch in this repository alone.
@@ -21,7 +23,7 @@ each project's.
   loaded in sandboxes.
 
 Every scope with gates or attributes needs a `spec.yaml` containing exactly
-`version: entrain.dev/v1alpha2`: at the root, in each `projects/<key>/`, and in
+`version: entrain.dev/v1alpha2`: at the root, in each `teams/<key>/`, and in
 `.entrain/`. This selects v1alpha2, whose gates live in `gates/`. Entrain no longer
 reads `entrain.dev/v1alpha1`: a scope still on it, or a file left in `rules/`, is
 an error until it moves. Gates use `action: merge` and gate
@@ -45,7 +47,7 @@ than `commit.author`.
 
 Migrating from the earlier nested layout: move the organization's
 `.entrain/gates/` to `gates/` (and the other scope directories alike), and each
-`projects/<key>/.entrain/gates/` to `projects/<key>/gates/`. Leave a repository
+`projects/<key>/.entrain/gates/` to `teams/<key>/gates/`. Leave a repository
 scope only in `.entrain/` if this repository needs gates of its own.
 
 The organization repository is flat so that its own `.entrain/` can be a
@@ -59,7 +61,7 @@ A push dismisses it only for the files it changes (`dismiss: on-change`, the def
 counts for each file a later push left as approved.
 It applies in every repository, so it covers only `.entrain/` there;
 this repository's own `shared-gate-changes` asks the same for the organization's
-and projects' gates here.
+and teams' gates here.
 
 Keep the default branch protected, requiring a pull request and the
 `entrain/gates` check, so that no direct push changes every repository's gates
