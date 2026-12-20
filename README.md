@@ -22,12 +22,15 @@ until one is removed.
 - `AGENTS.md`, `skills/` and `prompts/` at each scope carry the agent context
   loaded in sandboxes.
 
-Every scope with gates or attributes needs a `spec.yaml` containing exactly
-`version: entrain.dev/v1alpha2`: at the root, in each `teams/<key>/`, and in
-`.entrain/`. This selects v1alpha2, whose gates live in `gates/`. Entrain no longer
-reads `entrain.dev/v1alpha1`: a scope still on it, or a file left in `rules/`, is
-an error until it moves. Gates use `action: merge` and gate
-the default branch unless they list other `branches` explicitly.
+In each scope with gates or attributes (the root, `teams/<key>/` or `.entrain/`),
+put `version: entrain.dev/v1alpha3` in `spec.yaml`. Each scope selects its own
+version. Gates use `action: merge` and gate the default branch unless they list
+other `branches` explicitly.
+
+When upgrading a scope from v1alpha2, change its `spec.yaml` and selectors together.
+Use `session.team.name` instead of `session.project.name`, and
+`session.team.workSettings.key` instead of `session.project.key`.
+Check attributes and overrides as well as gates.
 
 `gates/selector-inputs.yaml` asks for a person on any change to what gates read about a path:
 a `.gitattributes` value, a file's code owners, or an integration's field. `.gitattributes` and
@@ -36,14 +39,12 @@ CODEOWNERS files themselves are no longer path-gated. Narrow it in a gate of you
 `.gitattributes` edit, for its effects outside Entrain such as LFS and line endings, add your own
 path gate.
 
-Migrating from v1alpha1: set the scope's `spec.yaml` to
-`version: entrain.dev/v1alpha2`, move `rules/` to `gates/`, and rewrite selectors
-in v1alpha2's names: `scope: fileChange`, and `sides.exists(…)`/`sides.all(…)`
-for a file change's paths and attributes. The checker names each v1alpha1 name
-and what to write instead. v1alpha2 also takes the graph's names: write
+Entrain no longer reads v1alpha1. When migrating from it, also move `rules/`
+to `gates/` and use `scope: fileChange` and `sides.exists(…)`/`sides.all(…)`
+for a file change's paths and attributes. Write
 `reviewers: [people]` (any person, the author included) rather than `[pr.author]`
-or `[members]`, `.username` rather than `.login`, and `commit.committer` rather
-than `commit.author`.
+or `[members]`, `.username` rather than `.login`, and `commit.action.actor`
+(who made the commit) rather than `commit.author`.
 
 Migrating from the earlier nested layout: move the organization's
 `.entrain/gates/` to `gates/` (and the other scope directories alike), and each
